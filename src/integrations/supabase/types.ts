@@ -16,35 +16,36 @@ export type Database = {
     Tables: {
       ac_schedule: {
         Row: {
-          anos: Json
+          anos: NonNullable<Json>
           created_at: string
           id: string
           nome: string
           posicao: number
           programados: number[]
-          realizados: Json
+          realizados: NonNullable<Json>
           setor: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          anos?: Json
+          anos?: NonNullable<Json>
           created_at?: string
           id?: string
           nome: string
           posicao?: number
           programados?: number[]
-          realizados?: Json
+          realizados?: NonNullable<Json>
           setor: string
           updated_at?: string
         }
         Update: {
-          anos?: Json
+          anos?: NonNullable<Json>
           created_at?: string
           id?: string
           nome?: string
           posicao?: number
           programados?: number[]
-          realizados?: Json
+          realizados?: NonNullable<Json>
           setor?: string
           updated_at?: string
         }
@@ -78,6 +79,7 @@ export type Database = {
           sistemas_status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           andar: string
           conexao_obs?: string | null
@@ -142,6 +144,7 @@ export type Database = {
           quantidade: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -169,6 +172,7 @@ export type Database = {
           responsavel: string | null
           tipo: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           destino?: string | null
@@ -202,6 +206,7 @@ export type Database = {
           responsavel: string
           tipo: string
         }
+        ComputedFields: never
         Insert: {
           consultorio_id: string
           created_at?: string
