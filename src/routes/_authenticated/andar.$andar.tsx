@@ -11,7 +11,7 @@ import {
   type Status,
 } from "@/lib/consultorios";
 
-export const Route = createFileRoute("/andar/$andar")({
+export const Route = createFileRoute("/_authenticated/andar/$andar")({
   head: ({ params }) => {
     const label = andarLabel(params.andar);
     return {

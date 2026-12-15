@@ -13,3 +13,4 @@
 - Persist air-conditioning rooms in the `ac_schedule` table (base-year fields plus `anos` jsonb for other years), reloaded via Realtime; shared storage keeps every device in sync.
 - Keep the existing `consultorios`, `historico`, `estoque_itens`, and `estoque_movimentacoes` tables as the canonical stores; duplicate replacement tables would split live clinic data.
 - Mount one global Realtime subscription in the root for clinic and inventory query invalidation, including reconnect refreshes; this keeps all views current without per-page subscription leaks.
+- Keep application pages under the authenticated route gate and require the `ti` role in data policies; public signup stays disabled so only owner-created verified accounts reach clinic data.

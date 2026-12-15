@@ -28,3 +28,8 @@
 - [x] Conferir armazenamento existente e preservar os 25 consultórios, quatro itens de estoque e histórico, sem duplicar dados.
 - [x] Ativar Realtime para consultórios, estoque e histórico e atualizar as consultas em todas as páginas.
 - [x] Verificar gravação, leitura e sincronização entre duas telas mantendo o layout; restaurar status e saldo originais e apagar registro temporário.
+
+# Correção dos cinco alertas de acesso público
+- [x] Restringir consultórios, histórico, estoque e ar-condicionado a contas confirmadas da equipe de TI.
+- [x] Desativar cadastro público e proteger todas as páginas internas com entrada por e-mail.
+- [ ] Verificar bloqueio de visitantes, entrada autorizada e leitura dos dados; atualizar somente os cinco achados selecionados.

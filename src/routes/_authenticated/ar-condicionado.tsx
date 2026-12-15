@@ -8,7 +8,7 @@ import { consultoriosQuery } from "@/lib/consultorios";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database, Json } from "@/integrations/supabase/types";
 
-export const Route = createFileRoute("/ar-condicionado")({
+export const Route = createFileRoute("/_authenticated/ar-condicionado")({
   head: () => ({ meta: [
     { title: "Ar-Condicionado — Cronograma de limpeza | OTOS" },
     { name: "description", content: "Cronograma anual de limpeza dos aparelhos de ar-condicionado da OTOS, por sala e setor." },
@@ -41,7 +41,7 @@ function fromRow(r: AcRow): Room {
   return { id: r.id, setor: r.setor, nome: r.nome, posicao: r.posicao, realizados: (r.realizados ?? {}) as Record<string, string>, programados: r.programados ?? [], ...(Object.keys(anos).length ? { anos } : {}) };
 }
 function toRow(r: Room, posicao: number) {
-  return { id: r.id, setor: r.setor, nome: r.nome, posicao, realizados: r.realizados, programados: r.programados, anos: (r.anos ?? {}) as Json };
+  return { id: r.id, setor: r.setor, nome: r.nome, posicao, realizados: r.realizados, programados: r.programados, anos: (r.anos ?? {}) as NonNullable<Json> };
 }
 const field = "mt-2 w-full rounded-md border border-line bg-canvas px-3 py-2 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand/40";
 const label = "block font-mono text-[10px] uppercase tracking-[0.15em] text-muted";
