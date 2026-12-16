@@ -28,12 +28,12 @@ export const Route = createFileRoute("/mural")({
       { title: "Mural Diário — TI e Manutenção | OTOS" },
       {
         name: "description",
-        content: "Rotina do dia, passagem de turno e anotações da TI e da Manutenção, além das melhorias futuras da clínica OTOS.",
+        content: "Pendências atuais e anotações da TI e da Manutenção, além das melhorias futuras da clínica OTOS.",
       },
       { property: "og:title", content: "Mural Diário — TI e Manutenção | OTOS" },
       {
         property: "og:description",
-        content: "Pendências do dia, passagem de turno e ideias de melhorias para a clínica.",
+        content: "Pendências atuais, anotações e ideias de melhorias para a clínica.",
       },
     ],
   }),
@@ -107,7 +107,7 @@ function Mural() {
 type Rascunho = Record<CampoNota, string>;
 
 function paraRascunho(nota: MuralNota | null): Rascunho {
-  return { situacoes: nota?.situacoes ?? "", atento: nota?.atento ?? "", anotacoes: nota?.anotacoes ?? "" };
+  return { situacoes: nota?.situacoes ?? "", anotacoes: nota?.anotacoes ?? "" };
 }
 
 function igual(a: Rascunho, b: Rascunho) {
@@ -126,7 +126,7 @@ function NotasAba({ aba, nota }: { aba: AbaMural; nota: MuralNota | null }) {
     const novo = paraRascunho(nota);
     setRascunho((atual) => (igual(atual, base.current) ? novo : atual));
     base.current = novo;
-  }, [nota?.situacoes, nota?.atento, nota?.anotacoes]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [nota?.situacoes, nota?.anotacoes]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!salvo) return;
@@ -175,7 +175,7 @@ function NotasAba({ aba, nota }: { aba: AbaMural; nota: MuralNota | null }) {
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
         {CAMPOS_NOTA.map((c) => {
           const id = `mural-${aba}-${c.key}`;
           return (

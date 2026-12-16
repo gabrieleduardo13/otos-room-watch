@@ -10,8 +10,7 @@ export const ABAS_MURAL = [
 export type AbaMural = (typeof ABAS_MURAL)[number]["slug"];
 
 export const CAMPOS_NOTA = [
-  { key: "situacoes", label: "Situações do Dia / Pendências Atuais", placeholder: "O que está acontecendo hoje e o que ainda está pendente…" },
-  { key: "atento", label: "Ficar Atento / Passagem de Turno", placeholder: "Pontos de atenção para quem assume o próximo turno…" },
+  { key: "situacoes", label: "Pendências Atuais", placeholder: "O que ainda está pendente…" },
   { key: "anotacoes", label: "Anotações Gerais", placeholder: "Outras observações do dia…" },
 ] as const;
 
