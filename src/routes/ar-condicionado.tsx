@@ -8,7 +8,7 @@ import { consultoriosQuery } from "@/lib/consultorios";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database, Json } from "@/integrations/supabase/types";
 
-export const Route = createFileRoute("/_authenticated/ar-condicionado")({
+export const Route = createFileRoute("/ar-condicionado")({
   head: () => ({ meta: [
     { title: "Ar-Condicionado — Cronograma de limpeza | OTOS" },
     { name: "description", content: "Cronograma anual de limpeza dos aparelhos de ar-condicionado da OTOS, por sala e setor." },

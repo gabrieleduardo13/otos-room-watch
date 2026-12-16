@@ -9,16 +9,21 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArCondicionadoRouteImport } from './routes/ar-condicionado'
 import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
-import { Route as AuthenticatedArCondicionadoRouteImport } from './routes/_authenticated/ar-condicionado'
-import { Route as AuthenticatedEstoqueRouteImport } from './routes/_authenticated/estoque'
-import { Route as AuthenticatedAndarAndarRouteImport } from './routes/_authenticated/andar.$andar'
-import { Route as AuthenticatedConsultorioIdRouteImport } from './routes/_authenticated/consultorio.$id'
+import { Route as EstoqueRouteImport } from './routes/estoque'
+import { Route as AndarAndarRouteImport } from './routes/andar.$andar'
+import { Route as ConsultorioIdRouteImport } from './routes/consultorio.$id'
 
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArCondicionadoRoute = ArCondicionadoRouteImport.update({
+  id: '/ar-condicionado',
+  path: '/ar-condicionado',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -26,100 +31,97 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedArCondicionadoRoute =
-  AuthenticatedArCondicionadoRouteImport.update({
-    id: '/ar-condicionado',
-    path: '/ar-condicionado',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedEstoqueRoute = AuthenticatedEstoqueRouteImport.update({
+const EstoqueRoute = EstoqueRouteImport.update({
   id: '/estoque',
   path: '/estoque',
-  getParentRoute: () => AuthenticatedRouteRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedAndarAndarRoute = AuthenticatedAndarAndarRouteImport.update({
+const AndarAndarRoute = AndarAndarRouteImport.update({
   id: '/andar/$andar',
   path: '/andar/$andar',
-  getParentRoute: () => AuthenticatedRouteRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedConsultorioIdRoute =
-  AuthenticatedConsultorioIdRouteImport.update({
-    id: '/consultorio/$id',
-    path: '/consultorio/$id',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
+const ConsultorioIdRoute = ConsultorioIdRouteImport.update({
+  id: '/consultorio/$id',
+  path: '/consultorio/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof AuthenticatedIndexRoute
+  '/': typeof IndexRoute
+  '/ar-condicionado': typeof ArCondicionadoRoute
   '/auth': typeof AuthRoute
-  '/ar-condicionado': typeof AuthenticatedArCondicionadoRoute
-  '/estoque': typeof AuthenticatedEstoqueRoute
-  '/andar/$andar': typeof AuthenticatedAndarAndarRoute
-  '/consultorio/$id': typeof AuthenticatedConsultorioIdRoute
+  '/estoque': typeof EstoqueRoute
+  '/andar/$andar': typeof AndarAndarRoute
+  '/consultorio/$id': typeof ConsultorioIdRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof IndexRoute
+  '/ar-condicionado': typeof ArCondicionadoRoute
   '/auth': typeof AuthRoute
-  '/ar-condicionado': typeof AuthenticatedArCondicionadoRoute
-  '/estoque': typeof AuthenticatedEstoqueRoute
-  '/': typeof AuthenticatedIndexRoute
-  '/andar/$andar': typeof AuthenticatedAndarAndarRoute
-  '/consultorio/$id': typeof AuthenticatedConsultorioIdRoute
+  '/estoque': typeof EstoqueRoute
+  '/andar/$andar': typeof AndarAndarRoute
+  '/consultorio/$id': typeof ConsultorioIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/': typeof IndexRoute
+  '/ar-condicionado': typeof ArCondicionadoRoute
   '/auth': typeof AuthRoute
-  '/_authenticated/ar-condicionado': typeof AuthenticatedArCondicionadoRoute
-  '/_authenticated/estoque': typeof AuthenticatedEstoqueRoute
-  '/_authenticated/': typeof AuthenticatedIndexRoute
-  '/_authenticated/andar/$andar': typeof AuthenticatedAndarAndarRoute
-  '/_authenticated/consultorio/$id': typeof AuthenticatedConsultorioIdRoute
+  '/estoque': typeof EstoqueRoute
+  '/andar/$andar': typeof AndarAndarRoute
+  '/consultorio/$id': typeof ConsultorioIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/auth'
     | '/ar-condicionado'
+    | '/auth'
     | '/estoque'
     | '/andar/$andar'
     | '/consultorio/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/auth'
-    | '/ar-condicionado'
-    | '/estoque'
     | '/'
+    | '/ar-condicionado'
+    | '/auth'
+    | '/estoque'
     | '/andar/$andar'
     | '/consultorio/$id'
   id:
     | '__root__'
-    | '/_authenticated'
+    | '/'
+    | '/ar-condicionado'
     | '/auth'
-    | '/_authenticated/ar-condicionado'
-    | '/_authenticated/estoque'
-    | '/_authenticated/'
-    | '/_authenticated/andar/$andar'
-    | '/_authenticated/consultorio/$id'
+    | '/estoque'
+    | '/andar/$andar'
+    | '/consultorio/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  IndexRoute: typeof IndexRoute
+  ArCondicionadoRoute: typeof ArCondicionadoRoute
   AuthRoute: typeof AuthRoute
+  EstoqueRoute: typeof EstoqueRoute
+  AndarAndarRoute: typeof AndarAndarRoute
+  ConsultorioIdRoute: typeof ConsultorioIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/_authenticated': {
-      id: '/_authenticated'
-      path: ''
+    '/': {
+      id: '/'
+      path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar-condicionado': {
+      id: '/ar-condicionado'
+      path: '/ar-condicionado'
+      fullPath: '/ar-condicionado'
+      preLoaderRoute: typeof ArCondicionadoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -129,66 +131,37 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/': {
-      id: '/_authenticated/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/ar-condicionado': {
-      id: '/_authenticated/ar-condicionado'
-      path: '/ar-condicionado'
-      fullPath: '/ar-condicionado'
-      preLoaderRoute: typeof AuthenticatedArCondicionadoRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/estoque': {
-      id: '/_authenticated/estoque'
+    '/estoque': {
+      id: '/estoque'
       path: '/estoque'
       fullPath: '/estoque'
-      preLoaderRoute: typeof AuthenticatedEstoqueRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      preLoaderRoute: typeof EstoqueRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/andar/$andar': {
-      id: '/_authenticated/andar/$andar'
+    '/andar/$andar': {
+      id: '/andar/$andar'
       path: '/andar/$andar'
       fullPath: '/andar/$andar'
-      preLoaderRoute: typeof AuthenticatedAndarAndarRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      preLoaderRoute: typeof AndarAndarRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/consultorio/$id': {
-      id: '/_authenticated/consultorio/$id'
+    '/consultorio/$id': {
+      id: '/consultorio/$id'
       path: '/consultorio/$id'
       fullPath: '/consultorio/$id'
-      preLoaderRoute: typeof AuthenticatedConsultorioIdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      preLoaderRoute: typeof ConsultorioIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
 
-interface AuthenticatedRouteRouteChildren {
-  AuthenticatedArCondicionadoRoute: typeof AuthenticatedArCondicionadoRoute
-  AuthenticatedEstoqueRoute: typeof AuthenticatedEstoqueRoute
-  AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
-  AuthenticatedAndarAndarRoute: typeof AuthenticatedAndarAndarRoute
-  AuthenticatedConsultorioIdRoute: typeof AuthenticatedConsultorioIdRoute
-}
-
-const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedArCondicionadoRoute: AuthenticatedArCondicionadoRoute,
-  AuthenticatedEstoqueRoute: AuthenticatedEstoqueRoute,
-  AuthenticatedIndexRoute: AuthenticatedIndexRoute,
-  AuthenticatedAndarAndarRoute: AuthenticatedAndarAndarRoute,
-  AuthenticatedConsultorioIdRoute: AuthenticatedConsultorioIdRoute,
-}
-
-const AuthenticatedRouteRouteWithChildren =
-  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
-  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  IndexRoute: IndexRoute,
+  ArCondicionadoRoute: ArCondicionadoRoute,
   AuthRoute: AuthRoute,
+  EstoqueRoute: EstoqueRoute,
+  AndarAndarRoute: AndarAndarRoute,
+  ConsultorioIdRoute: ConsultorioIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

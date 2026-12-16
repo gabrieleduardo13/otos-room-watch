@@ -12,7 +12,7 @@ import {
   type Status,
 } from "@/lib/consultorios";
 
-export const Route = createFileRoute("/_authenticated/")({
+export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { property: "og:type", content: "website" },

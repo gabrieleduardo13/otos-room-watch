@@ -33,3 +33,7 @@
 - [x] Restringir consultórios, histórico, estoque e ar-condicionado a contas confirmadas da equipe de TI.
 - [x] Desativar cadastro público e proteger todas as páginas internas com entrada por e-mail.
 - [ ] Verificar bloqueio de visitantes, entrada autorizada e leitura dos dados; atualizar somente os cinco achados selecionados.
+
+# Voltar a funcionar sem login
+- [x] Reabrir as regras de acesso dos dados e retirar a tela de entrada e o botão de sair.
+- [x] Conferir que o sistema abre e mostra os dados sem login.

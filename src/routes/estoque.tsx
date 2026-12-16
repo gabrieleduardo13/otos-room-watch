@@ -13,7 +13,7 @@ import {
 } from "@/lib/estoque";
 import { supabase } from "@/integrations/supabase/client";
 
-export const Route = createFileRoute("/_authenticated/estoque")({
+export const Route = createFileRoute("/estoque")({
   head: () => ({
     meta: [
       { property: "og:type", content: "website" },

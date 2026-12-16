@@ -1,27 +1,11 @@
-import { Link, useNavigate } from "@tanstack/react-router";
-import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { useState, type ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import type { ReactNode } from "react";
 import { Wind } from "lucide-react";
 import { ANDARES, consultoriosQuery } from "@/lib/consultorios";
-import { supabase } from "@/integrations/supabase/client";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { data: consultorios } = useSuspenseQuery(consultoriosQuery);
-  const queryClient = useQueryClient();
-  const navigate = useNavigate();
-  const [saindo, setSaindo] = useState(false);
-
-  async function sair() {
-    setSaindo(true);
-    await queryClient.cancelQueries();
-    queryClient.clear();
-    const { error } = await supabase.auth.signOut();
-    if (error) {
-      setSaindo(false);
-      return;
-    }
-    await navigate({ to: "/auth", replace: true });
-  }
 
   return (
     <div className="min-h-screen bg-canvas font-sans text-ink">
@@ -111,14 +95,6 @@ export function AppShell({ children }: { children: ReactNode }) {
               </p>
               <p className="mt-1 text-sm font-medium">{consultorios.length} consultórios</p>
               <p className="text-xs text-muted">Inventário monitorado</p>
-              <button
-                type="button"
-                onClick={() => void sair()}
-                disabled={saindo}
-                className="mt-3 min-h-9 w-full rounded-md border border-line px-3 py-1.5 text-xs font-medium text-muted hover:text-ink disabled:opacity-60"
-              >
-                {saindo ? "Saindo…" : "Sair da conta"}
-              </button>
             </div>
           </div>
         </aside>
