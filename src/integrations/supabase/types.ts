@@ -237,6 +237,65 @@ export type Database = {
           },
         ]
       }
+      mural_melhorias: {
+        Row: {
+          concluida: boolean
+          created_at: string
+          descricao: string
+          id: string
+          titulo: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          concluida?: boolean
+          created_at?: string
+          descricao?: string
+          id?: string
+          titulo: string
+          updated_at?: string
+        }
+        Update: {
+          concluida?: boolean
+          created_at?: string
+          descricao?: string
+          id?: string
+          titulo?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      mural_notas: {
+        Row: {
+          aba: string
+          anotacoes: string
+          atento: string
+          created_at: string
+          id: string
+          situacoes: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          aba: string
+          anotacoes?: string
+          atento?: string
+          created_at?: string
+          id?: string
+          situacoes?: string
+          updated_at?: string
+        }
+        Update: {
+          aba?: string
+          anotacoes?: string
+          atento?: string
+          created_at?: string
+          id?: string
+          situacoes?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string

@@ -14,3 +14,5 @@
 - Keep the existing `consultorios`, `historico`, `estoque_itens`, and `estoque_movimentacoes` tables as the canonical stores; duplicate replacement tables would split live clinic data.
 - Mount one global Realtime subscription in the root for clinic and inventory query invalidation, including reconnect refreshes; this keeps all views current without per-page subscription leaks.
 - Keep the app open without sign-in: pages sit directly under src/routes and data policies allow anon and authenticated access; the owner chose open access over the team login.
+- Store the Daily Board in `mural_notas` (one row per tab, keyed by `aba`) and `mural_melhorias`; open policies and the global Realtime hook keep it consistent with the rest of the app.
+- Daily Board notes save on an explicit button and accept remote updates only while the local draft is unchanged; this avoids overwriting someone's unsaved typing.

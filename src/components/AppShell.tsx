@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
-import { Wind } from "lucide-react";
+import { ClipboardList, Wind } from "lucide-react";
 import { ANDARES, consultoriosQuery } from "@/lib/consultorios";
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -85,6 +85,14 @@ export function AppShell({ children }: { children: ReactNode }) {
               >
                 <Wind aria-hidden="true" className="size-4 shrink-0" />
                 <span>Ar-Condicionado</span>
+              </Link>
+              <Link
+                to="/mural"
+                activeProps={{ className: "flex items-center gap-2 rounded-md bg-brand px-3 py-2 text-sm font-medium text-panel" }}
+                inactiveProps={{ className: "flex items-center gap-2 rounded-md px-3 py-2 text-sm text-ink hover:bg-panel" }}
+              >
+                <ClipboardList aria-hidden="true" className="size-4 shrink-0" />
+                <span>Mural Diário</span>
               </Link>
             </nav>
 

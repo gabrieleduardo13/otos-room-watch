@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArCondicionadoRouteImport } from './routes/ar-condicionado'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as EstoqueRouteImport } from './routes/estoque'
+import { Route as MuralRouteImport } from './routes/mural'
 import { Route as AndarAndarRouteImport } from './routes/andar.$andar'
 import { Route as ConsultorioIdRouteImport } from './routes/consultorio.$id'
 
@@ -36,6 +37,11 @@ const EstoqueRoute = EstoqueRouteImport.update({
   path: '/estoque',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MuralRoute = MuralRouteImport.update({
+  id: '/mural',
+  path: '/mural',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AndarAndarRoute = AndarAndarRouteImport.update({
   id: '/andar/$andar',
   path: '/andar/$andar',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/ar-condicionado': typeof ArCondicionadoRoute
   '/auth': typeof AuthRoute
   '/estoque': typeof EstoqueRoute
+  '/mural': typeof MuralRoute
   '/andar/$andar': typeof AndarAndarRoute
   '/consultorio/$id': typeof ConsultorioIdRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/ar-condicionado': typeof ArCondicionadoRoute
   '/auth': typeof AuthRoute
   '/estoque': typeof EstoqueRoute
+  '/mural': typeof MuralRoute
   '/andar/$andar': typeof AndarAndarRoute
   '/consultorio/$id': typeof ConsultorioIdRoute
 }
@@ -69,6 +77,7 @@ export interface FileRoutesById {
   '/ar-condicionado': typeof ArCondicionadoRoute
   '/auth': typeof AuthRoute
   '/estoque': typeof EstoqueRoute
+  '/mural': typeof MuralRoute
   '/andar/$andar': typeof AndarAndarRoute
   '/consultorio/$id': typeof ConsultorioIdRoute
 }
@@ -79,6 +88,7 @@ export interface FileRouteTypes {
     | '/ar-condicionado'
     | '/auth'
     | '/estoque'
+    | '/mural'
     | '/andar/$andar'
     | '/consultorio/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -87,6 +97,7 @@ export interface FileRouteTypes {
     | '/ar-condicionado'
     | '/auth'
     | '/estoque'
+    | '/mural'
     | '/andar/$andar'
     | '/consultorio/$id'
   id:
@@ -95,6 +106,7 @@ export interface FileRouteTypes {
     | '/ar-condicionado'
     | '/auth'
     | '/estoque'
+    | '/mural'
     | '/andar/$andar'
     | '/consultorio/$id'
   fileRoutesById: FileRoutesById
@@ -104,6 +116,7 @@ export interface RootRouteChildren {
   ArCondicionadoRoute: typeof ArCondicionadoRoute
   AuthRoute: typeof AuthRoute
   EstoqueRoute: typeof EstoqueRoute
+  MuralRoute: typeof MuralRoute
   AndarAndarRoute: typeof AndarAndarRoute
   ConsultorioIdRoute: typeof ConsultorioIdRoute
 }
@@ -138,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EstoqueRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mural': {
+      id: '/mural'
+      path: '/mural'
+      fullPath: '/mural'
+      preLoaderRoute: typeof MuralRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/andar/$andar': {
       id: '/andar/$andar'
       path: '/andar/$andar'
@@ -160,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArCondicionadoRoute: ArCondicionadoRoute,
   AuthRoute: AuthRoute,
   EstoqueRoute: EstoqueRoute,
+  MuralRoute: MuralRoute,
   AndarAndarRoute: AndarAndarRoute,
   ConsultorioIdRoute: ConsultorioIdRoute,
 }

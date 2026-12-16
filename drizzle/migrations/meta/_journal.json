@@ -29,6 +29,13 @@
       "when": 1797420408900,
       "tag": "0003_reabrir_acesso_sem_login",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797422457479,
+      "tag": "0004_create_mural_diario",
+      "breakpoints": true
     }
   ]
 }

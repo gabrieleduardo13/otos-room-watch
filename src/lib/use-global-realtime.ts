@@ -7,6 +7,8 @@ const tableQueries = {
   historico: [["historico"], ["historico-recente"]],
   estoque_itens: [["estoque-itens"]],
   estoque_movimentacoes: [["estoque-movimentacoes"]],
+  mural_notas: [["mural-notas"]],
+  mural_melhorias: [["mural-melhorias"]],
 } as const;
 
 /** One shared subscription keeps every mounted view current across devices. */

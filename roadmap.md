@@ -37,3 +37,7 @@
 # Voltar a funcionar sem login
 - [x] Reabrir as regras de acesso dos dados e retirar a tela de entrada e o botão de sair.
 - [x] Conferir que o sistema abre e mostra os dados sem login.
+
+# Mural Diário
+- [x] Tela com abas TI, Manutenção e Melhorias Futuras, no menu abaixo de Ar-Condicionado.
+- [x] Salvar no banco com botão, aviso de sucesso, última atualização e sincronização em tempo real.
